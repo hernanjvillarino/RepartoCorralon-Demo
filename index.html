@@ -699,7 +699,23 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tabs button{min-height:40px;padding:0 16px;border-radius:20px;font-weight:600;font-size:14px;color:var(--mut);border:1.5px solid var(--line)}
 .tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .stage{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:16px max(3vw,16px) 40px;align-items:start}
-.stage[data-v=cliente] .col:not(.c-cli),.stage[data-v=chofer] .col:not(.c-drv),.stage[data-v=central] .col:not(.c-cen){display:none}
+.stage[data-v=cliente] .col:not(.c-cli),.stage[data-v=chofer] .col:not(.c-drv),.stage[data-v=central] .col:not(.c-cen),.stage[data-v=pedido] .col:not(.c-ped){display:none}
+.modes{display:flex;gap:10px;padding:16px max(3vw,16px) 0;flex-wrap:wrap}
+.modes button{flex:1;min-width:240px;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:11px 16px;background:var(--card);color:var(--ink)}
+.modes button b{display:block;font-size:15.5px}.modes button span{font-size:12.5px;color:var(--mut)}
+.modes button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:light-dark(#E6F5FC,#12324A)}
+body[data-mode=pedido] .ctl,body[data-mode=pedido] #tabs{display:none}
+.opt.on{border-color:var(--blue);background:#E9F6FD;box-shadow:inset 0 0 0 1px var(--blue)}
+.npst{display:flex;gap:4px;margin:8px 0 2px}.npst i{flex:1;height:4px;border-radius:2px;background:#E1E8F0}.npst i.on{background:var(--blue)}
+.npbar{position:sticky;bottom:-16px;margin:12px -16px -16px;padding:10px 16px 14px;background:#fff;border-top:1px solid #E1E8F0;font-size:13px}
+.npl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:5px 0;border-top:1px solid #E6EDF3}.npl:first-child{border-top:0}
+.npl.tot{font-weight:800;font-size:14px}
+.rcv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:18px;box-shadow:0 8px 24px -12px rgba(11,37,69,.2)}
+.rcv h4{margin:0 0 4px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}.rcv .big{font-size:16px;font-weight:800;margin:2px 0}
+.rcv .btn{margin-top:12px}
+.pgc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:0 16px 14px}
+.pgc>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}.pgc b{font-size:14px}.pgc .who{font-size:12px;color:var(--mut);margin-top:2px}
+.newtag{display:inline-block;background:var(--org);color:#fff;font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:1px}
 .solo{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
 .aside{max-width:340px;padding-top:40px}
 .aside h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}.aside p{margin:0 0 14px;color:var(--mut);font-size:14px}
@@ -909,12 +925,13 @@ tr.click{cursor:pointer}tr.sel td{background:light-dark(#EAF6FD,#12324A)!importa
 <body>
 <div class="top">
   <div class="logo"><svg width="30" height="30" viewBox="0 0 64 64"><path d="M32 4a20 20 0 0 1 20 20c0 15-20 36-20 36S12 39 12 24A20 20 0 0 1 32 4z" fill="#FF8A3D"/><circle cx="32" cy="24" r="12" fill="#fff"/><path d="M32 17v8l6 4" fill="none" stroke="#0B2545" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Plataforma</b> de reparto</span></div>
-  <p>Demo en vivo para un corralón de materiales de Del Viso y Pilar (Corralón El Hornero es ficticio). Mirá el panel del corralón, entrá como cliente para reprogramar o pedir más materiales, y seguí el camión con hidrogrúa desde la app del chofer.</p>
+  <p>Demo en vivo para un corralón de materiales de Del Viso y Pilar (Corralón El Hornero es ficticio). Primero armá un pedido como cliente y mirá cómo lo recibe el corralón. Después pasá al reparto en vivo: el panel del corralón, la app del cliente para reprogramar y la app del chofer del camión con hidrogrúa.</p>
 </div>
+<div class="modes" id="modes"><button data-m="pedido" class="on"><b>1 · Hacer un pedido</b><span>Como cliente: elegí materiales, cantidades y entrega</span></button><button data-m="reparto"><b>2 · Ver el reparto en vivo</b><span>Panel del corralón, app del cliente y app del chofer</span></button></div>
 <div class="ctl">
   <div class="clock" id="clock">08:00<small>Jueves 3/12 · reparto mañana</small></div>
   <button class="play" id="play">Pausar</button>
-  <div class="seg" id="speed"><button data-s="0.5">×30</button><button data-s="1" class="on">×60</button><button data-s="3">×180</button></div>
+  <div class="seg" id="speed"><button data-s="0.5" class="on">×30</button><button data-s="1">×60</button><button data-s="3">×180</button></div>
   <button class="ghost" id="auto">Chofer automático: sí</button>
   <button class="ghost" id="reset">Reiniciar</button>
   <div class="scen"><span>Probar:</span>
@@ -932,6 +949,11 @@ tr.click{cursor:pointer}tr.sel td{background:light-dark(#EAF6FD,#12324A)!importa
       <div class="phone"><div class="scr"><div class="sb"><span id="cTime">08:00</span><span>5G ▮▮▮</span></div><div class="pmap" id="cMap"></div><div class="ui" id="cUi"></div></div></div></div>
     <div class="aside"><h3>Lo que ve el cliente</h3><p>Cada cliente sigue su pedido en vivo desde el celular, sin llamar al corralón.</p>
       <ol><li>Mirá cuánto falta y la ventana estimada de llegada.</li><li>Tocá <b>No hay nadie para recibir</b> para reprogramar o avisar quién recibe: la ruta del camión se recalcula sola.</li><li>Declará los pallets y bolsones vacíos que vas a devolver.</li><li>Usá <b>Pedir más</b> para sumar cemento, cal, hierro o áridos hoy o pedir para mañana.</li></ol></div>
+  </div></div>
+  <div class="col c-ped"><div class="solo">
+    <div><div class="colh">Hacer un pedido <span>Pedir como:</span></div><div class="pick" id="nPick"></div>
+      <div class="phone"><div class="scr"><div class="sb"><span id="nTime">08:00</span><span>5G ▮▮▮</span></div><div class="ui" id="nUi"></div></div></div></div>
+    <div class="aside" id="nAside"></div>
   </div></div>
   <div class="col c-drv drv"><div class="solo">
     <div><div class="colh">App del chofer <span>Marcos · Camión 03 con hidrogrúa</span></div>
@@ -1087,8 +1109,8 @@ const byId=id=>S.stops.find(s=>s.id===id);
 function mkStop(c){return{...c,q:{...c.o},o:ENVOF(c.o),it:itemTxt(c),payT:payTxt(c),w:[c.w[0]*60,c.w[1]*60],status:'pend',msgs:[],eta:null,done:null,note:'',sal:{b:c.env[0],s:c.env[1]},dev:{b:c.env[2],s:c.env[3]},rec:null,got:null}}
 function init(){
  const st=CLIENTS.map(mkStop);
- S={t:8*60,run:S?S.run:true,speed:S?S.speed:1,auto:true,truck:[...DEPOT.p],at:'D',leg:null,phase:'driving',serve:0,odo:0,stops:st,plan:[],feed:[],appr:[],alert:null,sheet:false,client:2,
-  view:S?S.view:'central',mod:S?S.mod:'live',saved:{km:0,min:0},empty:{b:0,s:0},cedit:null,ord:null,tf:'all',sent20:{},urgentAdded:false,lastHtml:{},planVer:0,cq:'',csel:1,pt:'hoy',envLog:[],
+ S={t:8*60,run:S?S.run:true,speed:S?S.speed:0.5,auto:true,truck:[...DEPOT.p],at:'D',leg:null,phase:'driving',serve:0,odo:0,stops:st,plan:[],feed:[],appr:[],alert:null,sheet:false,client:2,
+  view:S?S.view:'pedido',mode:S?S.mode:'pedido',rview:S?S.rview:'central',mod:S?S.mod:'live',saved:{km:0,min:0},empty:{b:0,s:0},cedit:null,ord:null,tf:'all',sent20:{},urgentAdded:false,lastHtml:{},planVer:0,cq:'',csel:1,pt:'hoy',envLog:[],np:npNew(2),newOrders:[],prog:false,seen:0,
   notif:S?S.notif:{eta:true,rep:true,wa:true,mail:false,low:true}};
  buildOther();
  S.plan=optimize(st.map(s=>s.id));S.planVer++;
@@ -1282,6 +1304,53 @@ function driverUi(){const done=S.stops.filter(s=>s.status==='done').length,tot=S
  const gone=S.stops.filter(q=>q.status!=='pend');if(gone.length)h+=`<div class="lbl">RESUELTAS</div>`+gone.map(q=>`<div class="sl gone"><em>${q.status==='done'?'✓':'✕'}</em><div>${q.n}<small>${ST[q.status][0]}${q.status==='rep'?' · mañana':''}${q.status==='done'?' · ↩ '+fs(q.got):''}</small></div><span class="t">${q.done?hm(q.done):''}</span></div>`).join('');return h}
 function pickUi(){return PICK.map(id=>byId(id)).map(s=>{const c={pend:'#13A3E0',done:'#12B886',rep:'#FF8A3D',abs:'#E5484D'}[s.status];return `<button data-act="pick" data-id="${s.id}" class="${s.id===S.client?'on':''}"><i class="dot" style="background:${c}"></i>${s.n}</button>`}).join('')}
 
+// ---------- hacer un pedido (app del cliente) → lo recibe el corralón para mañana
+const NPICK=[2,3,4];
+const CATS=[['Cementos y cales',['cem','cal']],['Ladrillos y hierros',['lad','hie']],['Áridos en bolsón',['are','pie']],['Áridos a granel · van en el volcador',['agr','pgr','tos']]];
+const OTRA={a:'Ruta 26 km 4,5',z:'Maquinista Savio'};
+function npNew(id){const c=CLIENTS.find(x=>x.id===id);return{who:id,q:{},step:'cat',fr:'08–12',dir:'obra',desc:'vereda',rec:'yo',pay:c?c.pay:'Mercado Pago'}}
+function truckOf(q){const g=PROD.some(p=>p[10]&&q[p[0]]),b=PROD.some(p=>!p[10]&&q[p[0]]);return g&&b?'C03 y C01':g?'C01':'C03'}
+function npCalc(np){const q=np.q,sub=ordTot(q),kg=ordKg(q),bag=PROD.filter(p=>!p[10]&&q[p[0]]),gr=PROD.filter(p=>p[10]&&q[p[0]]),grua=np.desc==='grua'&&bag.length?15000:0,flete=sub&&sub<250000?28000:0;
+ return{sub,kg,cnt:PROD.filter(p=>q[p[0]]).length,bag,gr,grua,flete,tot:sub+grua+flete,truck:truckOf(q),kgB:bag.reduce((a,p)=>a+q[p[0]]*p[5],0)}}
+const npOpt=(k,v,t,sub)=>`<button class="opt${S.np[k]===v?' on':''}" data-act="npset" data-k="${k}" data-o="${v}"><b>${t}</b>${sub?`<span>${sub}</span>`:''}</button>`;
+function npTruckTxt(c){const t=[];if(c.bag.length)t.push(`Camión con hidrogrúa: ${tn(c.kgB)}${c.kgB>CAP?' (se divide en dos viajes)':''}`);if(c.gr.length)t.push(`Volcador: ${c.gr.length} ${c.gr.length===1?'viaje':'viajes'} de áridos a granel`);return t.join(' · ')}
+function newUi(){const np=S.np,s=byId(np.who),c=npCalc(np),stp=['cat','ent','res','ok'].indexOf(np.step);
+ let h=`<p class="sub">Corralón El Hornero · ${first(s.n)}</p><p class="h1">${['Elegí los materiales','Datos de entrega','Revisá tu pedido','¡Pedido enviado!'][stp]}</p><div class="npst">${[0,1,2].map(i=>`<i class="${i<=stp?'on':''}"></i>`).join('')}</div>`;
+ if(np.step==='cat'){
+  h+=`<button class="opt" data-act="nprep"><b>↻ Repetir mi último pedido</b><span>${ordTxt(s.q)}</span></button>`;
+  h+=CATS.map(([t,ks])=>`<div class="lbl">${t.toUpperCase()}</div>`+ks.map(k=>{const p=PK[k];return `<div class="row" style="margin-top:7px;font-size:13px"><span>${p[1]}<small style="display:block;color:#5E6E82;font-size:11px">${money(p[2])} · ${p[6]}</small></span>${step2('npq',k,np.q[k]||0,p[9])}</div>`}).join('')).join('');
+  h+=c.cnt?`<div class="npbar"><div class="row"><span>${c.cnt} ${c.cnt===1?'producto':'productos'} · ${tn(c.kg)}</span><b>${money(c.sub)}</b></div><button class="btn b-blue" data-act="npgo" data-o="ent">Continuar</button></div>`:`<div class="note n-info">Sumá materiales con + y −. El cemento, la cal y el hierro van de a 5.</div>`}
+ else if(np.step==='ent'){
+  h+=`<div class="lbl">ENTREGAR EN</div>${npOpt('dir','obra','Mi obra',addr(s)+', '+s.l)}${npOpt('dir','otra','Otra obra',OTRA.a+', '+OTRA.z)}`;
+  h+=`<div class="lbl">DÍA</div><div class="card" style="margin-top:0;font-size:13px"><b>Mañana, viernes 4/12</b><div class="sub">Los pedidos que entran hasta las 17 h salen al día siguiente.</div></div>`;
+  h+=`<div class="lbl">FRANJA</div>${npOpt('fr','08–12','De 8 a 12 h','')}${npOpt('fr','12–16','De 12 a 16 h','')}`;
+  if(c.bag.length)h+=`<div class="lbl">DESCARGA</div>${npOpt('desc','vereda','Sobre la vereda','Sin cargo')}${npOpt('desc','grua','Con hidrogrúa dentro del terreno','+ '+money(15000))}`;
+  h+=`<div class="lbl">QUIÉN RECIBE Y FIRMA EL REMITO</div>${npOpt('rec','yo',first(s.n),'Te avisamos por WhatsApp')}${npOpt('rec','capataz','El capataz de la obra','Le mandamos el aviso también a él')}`;
+  h+=`<div class="lbl">PAGO</div>${['Mercado Pago','Transferencia','Efectivo',...(s.pay==='Cuenta corriente'?['Cuenta corriente']:[])].map(v=>npOpt('pay',v,v==='Efectivo'?'Efectivo al recibir':v,v==='Cuenta corriente'?'Saldo y límite disponibles':'')).join('')}`;
+  h+=`<button class="btn b-blue" data-act="npgo" data-o="res">Revisar pedido</button><button class="btn b-dark" style="background:#EEF2F6;color:#13233A" data-act="npgo" data-o="cat">Volver</button>`}
+ else if(np.step==='res'){
+  h+=`<div class="card">${PROD.filter(p=>np.q[p[0]]).map(p=>`<div class="npl"><span>${np.q[p[0]]} × ${p[1]}</span><b>${money(np.q[p[0]]*p[2])}</b></div>`).join('')}</div>`;
+  h+=`<div class="card" style="margin-top:8px"><div class="npl"><span>Subtotal</span><span>${money(c.sub)}</span></div>${c.grua?`<div class="npl"><span>Descarga con hidrogrúa</span><span>${money(c.grua)}</span></div>`:''}<div class="npl"><span>Flete</span><span>${c.flete?money(c.flete):'Sin cargo'}</span></div><div class="npl tot"><span>Total</span><span>${money(c.tot)}</span></div></div>`;
+  h+=`<div class="note n-info"><b>Mañana viernes 4/12, de ${np.fr.replace('–',' a ')} h</b><br>${np.dir==='obra'?addr(s)+', '+s.l:OTRA.a+', '+OTRA.z} · ${np.pay==='Efectivo'?'efectivo al recibir':np.pay.toLowerCase()}<br>${npTruckTxt(c)}</div>`;
+  h+=`<button class="btn b-blue" data-act="npok">Confirmar pedido · ${money(c.tot)}</button><button class="btn b-dark" style="background:#EEF2F6;color:#13233A" data-act="npgo" data-o="ent">Volver</button>`}
+ else{const o=S.newOrders.find(x=>x.nro===np.nro);
+  h+=`<div class="note n-ok"><b>Pedido #${o.nro} confirmado.</b> Lo recibió el corralón y queda programado para mañana viernes 4/12, de ${o.fr.replace('–',' a ')} h.</div>`;
+  h+=`<div class="card" style="font-size:12.5px">${ordTxt(o.q)}<div class="row" style="margin-top:6px"><span class="sub">Total</span><b>${money(o.tot)}</b></div></div>`;
+  h+=`<div class="lbl">MENSAJES</div><div class="wa"><i>${o.t}</i><span>Recibimos tu pedido #${o.nro} por ${money(o.tot)}. ¡Gracias!</span></div><div class="wa"><i>${o.t}</i><span>Mañana a las 7:30 te mandamos la ventana estimada de llegada y podés seguir el camión en vivo.</span></div>`;
+  h+=`<button class="btn b-blue" data-act="goped">Ver cómo lo recibe el corralón</button><button class="btn b-dark" style="background:#EEF2F6;color:#13233A" data-act="npnew">Hacer otro pedido</button>`}
+ return h}
+function npPick(){return NPICK.map(id=>byId(id)).map(s=>`<button data-act="npwho" data-id="${s.id}" class="${s.id===S.np.who?'on':''}"><i class="dot" style="background:${s.pay==='Cuenta corriente'?'#7C5CFF':'#13A3E0'}"></i>${s.n.split(' · ')[0]}</button>`).join('')}
+function nAside(){const o=S.newOrders[0];
+ let h=`<h3>Cómo pide el cliente</h3><p>Desde el celular, a cualquier hora, sin llamar ni mandar audios. El pedido entra directo al panel del corralón para armar los recorridos de mañana.</p><ol><li>Elegí los materiales y las cantidades: bolsas, bolsones, pallets, barras o m³ a granel.</li><li>Indicá la obra, la franja, cómo descargar y quién firma el remito.</li><li>Revisá el total con flete y confirmá.</li><li>Mirá el pedido en <b>Panel del corralón › Pedidos › Mañana</b>, con el camión asignado.</li></ol>`;
+ if(o)h+=`<div class="rcv"><h4>Recibido en el corralón · ${o.t}</h4><div class="big">#${o.nro} · ${o.n}</div><div class="sub" style="color:var(--mut);font-size:12.5px">${ordTxt(o.q)}</div><div class="row" style="margin-top:8px;font-size:13px"><span>${o.truck==='C01'?'Volcador':o.truck==='C03'?'Camión con hidrogrúa':'Hidrogrúa y volcador'} · ${o.fr} h</span><b>${money(o.tot)}</b></div>${S.newOrders.length>1?`<div class="sub" style="color:var(--mut);margin-top:4px">${S.newOrders.length} pedidos nuevos desde la app</div>`:''}<button class="btn b-blue" data-act="goped">Verlo en el panel del corralón</button></div>`;
+ return h}
+function npConfirm(){const np=S.np,s=byId(np.who),c=npCalc(np),nro=48241+S.newOrders.length,ot=np.dir==='obra';
+ const o={nro,n:s.n,a:ot?addr(s):OTRA.a,z:ot?s.l:OTRA.z,q:{...np.q},ch:'App',fr:np.fr,pay:np.pay,tot:c.tot,kg:c.kg,truck:c.truck,t:hm(S.t),nuevo:true,desc:np.desc,rec:np.rec};
+ S.newOrders.unshift(o);np.step='ok';np.nro=nro;
+ log(null,'Nuevo pedido #'+nro+' desde la app de '+s.n+' para mañana ('+np.fr+' h): '+ordTxt(o.q)+' · '+money(c.tot)+'. '+(S.prog?'Se sumó a la ruta programada del '+c.truck+'.':'Queda para programar.'))}
+function progTomorrow(){if(S.prog)return;S.prog=true;const L=tomorrow(),a=L.filter(o=>o.truck!=='C01'),b=L.filter(o=>o.truck!=='C03');
+ log(null,'Recorridos del viernes programados: C03 con '+a.length+' entregas ('+tn(a.reduce((x,o)=>x+o.kgB,0))+'), C01 con '+b.reduce((x,o)=>x+o.vj,0)+' viajes de áridos.')}
+
 // ---------- panel central · operación en vivo
 const f1=v=>v.toFixed(1).replace('.',',');
 const IC={box:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',road:'<path d="M5 21 9 3M19 21 15 3M12 6v2M12 11v2M12 16v2"/>',bot:'<rect x="4" y="4" width="16" height="10" rx="1"/><path d="M2 14h20M2 19h20M4 14v5M12 14v5M20 14v5"/>',warn:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/>',home:'<path d="M3 11 12 4l9 7v9H3z"/>',truck:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'};
@@ -1326,13 +1395,17 @@ function orders(){const ot=other(),r=[];
  S.stops.forEach(s=>r.push({nro:48210+s.id,n:s.n,a:addr(s)+', '+s.l,q:s.q,ch:s.ch,tr:'C03',w:hm(s.w[0])+'–'+hm(s.w[1]),pay:s.pay,st:stKey(s)}));
  C01S.forEach((c,i)=>r.push({nro:48231+i,n:c.n,a:addr(c)+', '+c.l,q:c.o,ch:c.ch,tr:'C01',w:'08:00–13:00',pay:c.pay,st:i<ot.done?'done':i===ot.next?'go':'pend'}));
  return r.sort((a,b)=>a.nro-b.nro)}
-const TOMORROW=[{n:'Constructora Delta · Obra Los Talas',q:{lad:2,hie:40},ch:'Teléfono',z:'Del Viso'},{n:'Ferretería El Tano',q:{cem:30,cal:20},ch:'Mostrador',z:'Pilar'},{n:'Obra Nave 14 · Parque Industrial',q:{cem:50,hie:60},ch:'Teléfono',z:'Pilar'},{n:'Ricardo Gómez',q:{agr:6},ch:'WhatsApp',z:'Del Viso'},{n:'Mónica Ferraro',q:{cem:5,cal:5},ch:'App',z:'Pilar'},{n:'Graciela Ojeda',q:{lad:1,cem:10},ch:'WhatsApp',z:'Del Viso'}];
+const TOMORROW=[{nro:48190,n:'Constructora Delta · Obra Los Talas',q:{lad:2,hie:40},ch:'Teléfono',z:'Del Viso',fr:'08–12'},{nro:48195,n:'Ferretería El Tano',q:{cem:30,cal:20},ch:'Mostrador',z:'Pilar',fr:'08–12'},{nro:48201,n:'Obra Nave 14 · Parque Industrial',q:{cem:50,hie:60},ch:'Teléfono',z:'Pilar',fr:'08–12'},{nro:48204,n:'Ricardo Gómez',q:{agr:6},ch:'WhatsApp',z:'Del Viso',fr:'08–12'},{nro:48209,n:'Mónica Ferraro',q:{cem:5,cal:5},ch:'App',z:'Pilar',fr:'12–16'},{nro:48213,n:'Graciela Ojeda',q:{lad:1,cem:10},ch:'WhatsApp',z:'Del Viso',fr:'12–16'}];
+function tomorrow(){const f=o=>{const kgB=PROD.filter(p=>!p[10]).reduce((a,p)=>a+(o.q[p[0]]||0)*p[5],0),vj=PROD.filter(p=>p[10]&&o.q[p[0]]).length;return{fr:'08–12',...o,truck:o.truck||truckOf(o.q),tot:o.tot||ordTot(o.q),kg:ordKg(o.q),kgB,vj}};
+ return [...S.newOrders,...S.stops.filter(s=>s.status==='rep').map(s=>({n:s.n,q:s.q,ch:s.ch,z:s.l,note:'Reprogramado hoy'})),...S.stops.filter(s=>s.nextQ).map(s=>({n:s.n,q:s.nextQ,ch:'App',z:s.l,note:'Agregado desde “Pedir más”'})),...TOMORROW].map(f)}
 function pedUi(){const O=orders(),tot=O.reduce((a,o)=>a+ordTot(o.q),0),app=O.filter(o=>o.ch==='App').length;
- const tm=[...S.stops.filter(s=>s.status==='rep').map(s=>({n:s.n,q:s.q,ch:s.ch,z:s.l,note:'Reprogramado hoy'})),...S.stops.filter(s=>s.nextQ).map(s=>({n:s.n,q:s.nextQ,ch:'App',z:s.l,note:'Pedido nuevo desde la app'})),...TOMORROW];
+ const tm=tomorrow();
  const tabs=`<div class="filt"><button data-act="pt" data-k="hoy" class="${S.pt==='hoy'?'on':''}">Hoy<span>${O.length}</span></button><button data-act="pt" data-k="man" class="${S.pt==='man'?'on':''}">Mañana<span>${tm.length}</span></button></div>`;
- let h=`<div class="kpis k4">${kpi('box','Pedidos de hoy',O.length,`<div class="ks">${S.stops.length} en C03 · ${C01S.length} en C01</div>`)}${kpi('cash','Ventas con entrega',money(tot),`<div class="ks">${money(O.filter(o=>o.st==='done').reduce((a,o)=>a+ordTot(o.q),0))} ya entregado</div>`)}${kpi('phone','Pedidos por la app',`${Math.round(app/O.length*100)}<small>%</small>`,`<div class="ks">${app} de ${O.length} · el resto por WhatsApp, teléfono o mostrador</div>`)}${kpi('cal','Para mañana',tm.length,`<div class="ks">Se arman las rutas y la carga a las 17:00</div>`)}</div>`;
+ let h=`<div class="kpis k4">${kpi('box','Pedidos de hoy',O.length,`<div class="ks">${S.stops.length} en C03 · ${C01S.length} en C01</div>`)}${kpi('cash','Ventas con entrega',money(tot),`<div class="ks">${money(O.filter(o=>o.st==='done').reduce((a,o)=>a+ordTot(o.q),0))} ya entregado</div>`)}${kpi('phone','Pedidos por la app',`${Math.round(app/O.length*100)}<small>%</small>`,`<div class="ks">${app} de ${O.length} · el resto por WhatsApp, teléfono o mostrador</div>`)}${kpi('cal','Para mañana',tm.length,`<div class="ks">${S.newOrders.length?`<b class="up">${S.newOrders.length} ${S.newOrders.length===1?'nuevo':'nuevos'}</b> desde la app · `:''}${S.prog?'recorridos programados':'se programan a las 17:00'}</div>`)}</div>`;
  const body=S.pt==='hoy'?`<div class="tblw"><table><thead><tr><th>N.º</th><th>Cliente</th><th>Materiales</th><th>Peso</th><th>Canal</th><th>Camión</th><th>Franja</th><th>Total</th><th>Pago</th><th>Estado</th></tr></thead><tbody>${O.map(o=>`<tr><td class="n">#${o.nro}</td><td><b>${o.n}</b><div style="color:var(--mut);font-size:11.5px">${o.a}</div></td><td style="font-size:12px">${ordTxt(o.q)}</td><td class="t">${tn(ordKg(o.q))}</td><td>${pill(o.ch)}</td><td>${o.tr}</td><td class="t">${o.w}</td><td class="t">${money(ordTot(o.q))}</td><td style="font-size:12px">${o.pay}</td><td><span class="st ${ST[o.st][1]}">${ST[o.st][0]}</span></td></tr>`).join('')}</tbody></table></div>`
-  :`<div class="tblw"><table><thead><tr><th>Cliente</th><th>Zona</th><th>Materiales</th><th>Canal</th><th>Total</th><th>Origen</th></tr></thead><tbody>${tm.map(o=>`<tr><td><b>${o.n}</b></td><td>${o.z}</td><td style="font-size:12px">${ordTxt(o.q)}</td><td>${pill(o.ch)}</td><td class="t">${money(ordTot(o.q))}</td><td style="font-size:12px;color:var(--mut)">${o.note||'Pedido programado'}</td></tr>`).join('')}</tbody></table></div>`;
+  :(()=>{const A=tm.filter(o=>o.truck!=='C01'),B=tm.filter(o=>o.truck!=='C03'),kA=A.reduce((x,o)=>x+o.kgB,0),vB=B.reduce((x,o)=>x+o.vj,0);
+   const pg=`<div class="pgc"><div><div class="row"><b><i class="dot" style="background:#13A3E0;display:inline-block;margin-right:6px"></i>Camión 03 · hidrogrúa</b><span class="chip ${S.prog?'c-ok':'c-wn'}">${S.prog?'Programado':'A programar'}</span></div><div class="who">${A.length} entregas · ${tn(kA)} de ${tn(CAP)}${kA>CAP?' · <b style="color:#C2333A">hace dos salidas</b>':''}</div><div class="prog"><i style="width:${Math.min(100,kA/CAP*100)}%;background:#13A3E0"></i></div></div><div><div class="row"><b><i class="dot" style="background:#7C5CFF;display:inline-block;margin-right:6px"></i>Camión 01 · volcador</b><span class="chip ${S.prog?'c-ok':'c-wn'}">${S.prog?'Programado':'A programar'}</span></div><div class="who">${vB} ${vB===1?'viaje':'viajes'} de áridos a granel · uno por entrega</div><div class="prog"><i style="width:${Math.min(100,vB/8*100)}%;background:#7C5CFF"></i></div></div><div style="display:flex;flex-direction:column;justify-content:center">${S.prog?`<b>Recorridos listos</b><div class="who">Los pedidos nuevos se suman solos. Los clientes reciben la ventana mañana a las 7:30.</div>`:`<button class="btn b-blue" style="margin:0" data-act="prog">Programar recorridos de mañana</button><div class="who" style="margin-top:6px">Asigna camión, orden y franja a cada pedido.</div>`}</div></div>`;
+   return pg+`<div class="tblw"><table><thead><tr><th>N.º</th><th>Cliente</th><th>Materiales</th><th>Peso</th><th>Franja</th><th>Camión</th><th>Total</th><th>Estado</th></tr></thead><tbody>${tm.map(o=>`<tr class="${o.nuevo?'nx':''}"><td class="n">${o.nro?'#'+o.nro:'—'}</td><td><b>${o.n}</b>${o.nuevo?'<span class="newtag">Nuevo</span>':''}<div style="color:var(--mut);font-size:11.5px">${o.a?o.a+', ':''}${o.z} · ${o.ch}</div></td><td style="font-size:12px">${ordTxt(o.q)}</td><td class="t">${tn(o.kg)}</td><td class="t">${o.fr}</td><td>${o.truck}</td><td class="t">${money(o.tot)}</td><td style="font-size:12px">${S.prog?'<span class="st s-done">Programado</span>':o.nuevo?`<span class="st s-go">Recibido ${o.t}</span>`:`<span style="color:var(--mut)">${o.note||'Pedido confirmado'}</span>`}</td></tr>`).join('')}</tbody></table></div>`})();
  return h+`<section class="panel"><div class="ph"><h4>${S.pt==='hoy'?'Pedidos del jueves 3/12':'Pedidos para el viernes 4/12'}</h4>${tabs}</div>${body}</section>`}
 // clientes
 const EXTRA=[{n:'Ferretería El Tano',st:'Rivadavia',num:980,l:'Pilar',ch:'Mostrador',pay:'Cuenta corriente',o:{cem:30,cal:20}},{n:'Mónica Ferraro',st:'Chacabuco',num:880,l:'Pilar',ch:'App',pay:'Mercado Pago',o:{cem:5,cal:5}},{n:'Obra Nave 14 · Parque Industrial',st:'Calle 8',num:150,l:'Pilar',ch:'Teléfono',pay:'Cuenta corriente',o:{cem:50,hie:60}},{n:'Ricardo Gómez',st:'Los Aromos',num:330,l:'Del Viso',ch:'WhatsApp',pay:'Efectivo',o:{agr:6}}];
@@ -1415,6 +1488,15 @@ function act(el){const a=el.dataset.act,id=isNaN(+el.dataset.id)?el.dataset.id:+
  else if(a==='csel')S.csel=el.dataset.k;
  else if(a==='tog')S.notif[el.dataset.k]=!S.notif[el.dataset.k];
  else if(a==='mod')S.mod=el.dataset.k;
+ else if(a==='npwho')S.np=npNew(id);
+ else if(a==='npq'){const k=el.dataset.k,p=PK[k];S.np.q[k]=Math.max(0,Math.min(p[9],(S.np.q[k]||0)+(+el.dataset.d)*p[8]));if(!S.np.q[k])delete S.np.q[k]}
+ else if(a==='nprep'){const c=byId(S.np.who);S.np.q={...c.q}}
+ else if(a==='npgo')S.np.step=el.dataset.o;
+ else if(a==='npset')S.np[el.dataset.k]=el.dataset.o;
+ else if(a==='npok')npConfirm();
+ else if(a==='npnew')S.np=npNew(S.np.who);
+ else if(a==='goped'){S.mode='reparto';S.view=S.rview='central';S.mod='ped';S.pt='man';scrollTo({top:0})}
+ else if(a==='prog')progTomorrow();
  else if(a==='dev'){const s=byId(S.client),k=el.dataset.k;if(s.status==='pend'){s.dev[k]=Math.max(0,Math.min(s.sal[k],s.dev[k]+ +el.dataset.d));if(s.rec)s.rec={...s.dev}}}
  else if(a==='rec'){const s=byId(S.plan[0]),k=el.dataset.k;if(s){if(!s.rec)s.rec={...s.dev};s.rec[k]=Math.max(0,Math.min(s.sal[k],s.rec[k]+ +el.dataset.d))}}
  else if(a==='crep')reschedule(id,el.dataset.o,'central');
@@ -1431,16 +1513,17 @@ function scen(k){
 // ---------- render
 const $=id=>document.getElementById(id);
 function put(id,html){if(S.lastHtml[id]===html)return;S.lastHtml[id]=html;const el=$(id);if(!el)return;const sc=el.scrollTop;el.innerHTML=html;el.scrollTop=sc}
-function render(){const t=hm(S.t);$('clock').firstChild.nodeValue=t;$('cTime').textContent=t;$('dTime').textContent=t;
+function render(){const t=hm(S.t);$('clock').firstChild.nodeValue=t;$('cTime').textContent=t;$('nTime').textContent=t;$('dTime').textContent=t;
  const v=S.view;
  if(v==='cliente'){put('cPick',pickUi());put('cUi',clientUi())}
  if(v==='chofer')put('dUi',driverUi());
+ if(v==='pedido'){put('nPick',npPick());put('nUi',newUi());put('nAside',nAside())}
  if(v==='central'){const m=S.mod;
   document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('on',b.dataset.k===m));
   document.querySelectorAll('.mod').forEach(x=>x.classList.toggle('on',x.id==='m-'+m));
   $('kTitle').textContent=TITLES[m];document.querySelector('.chd .live').style.display=m==='live'||m==='flo'?'':'none';
   put('kSub',m==='live'?'Camión 03 en vivo · Camión 01 en ruta':m==='rep'?'Semana del 27/11 al 3/12':'Actualizado '+t);
-  put('rBadge',S.appr.length?String(S.appr.length):'');
+  put('rBadge',S.appr.length?String(S.appr.length):'');if(m==='ped'&&S.pt==='man')S.seen=S.newOrders.length;put('pBadge',S.newOrders.length>S.seen?String(S.newOrders.length-S.seen):'');
   if(m==='live'){put('kKpi',kpis());put('kAppr',apprUi());put('kTbl',tblUi());put('kFilt',filtUi());put('kFleet',truckCards());put('kNext',nextUi());put('kFeed',feedUi());put('kNextSub',S.plan.length?S.plan.length+(S.plan.length===1?' pendiente':' pendientes'):'')}
   else if(m==='ped')put('m-ped',pedUi());
   else if(m==='cli'){const [a,b,c]=cliUi();put('cliTbl',a);put('cliDet',b);put('cliCnt',c)}
@@ -1450,25 +1533,26 @@ function render(){const t=hm(S.t);$('clock').firstChild.nodeValue=t;$('cTime').t
   else if(m==='cfg')put('m-cfg',cfgUi())}
  $('play').textContent=S.run?'Pausar':'Reanudar';$('auto').textContent='Chofer automático: '+(S.auto?'sí':'no');
  document.querySelectorAll('#speed button').forEach(b=>b.classList.toggle('on',+b.dataset.s===S.speed));
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('stage').dataset.v=v;
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('stage').dataset.v=v;document.body.dataset.mode=S.mode;document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
  updMaps()}
 
 // ---------- arranque
-$('rail').insertAdjacentHTML('beforeend',MODS.map(m=>`<button data-act="mod" data-k="${m[0]}"><svg viewBox="0 0 24 24">${m[2]}</svg>${m[1]}${m[0]==='live'?'<em id="rBadge"></em>':''}</button>`).join(''));
+$('rail').insertAdjacentHTML('beforeend',MODS.map(m=>`<button data-act="mod" data-k="${m[0]}"><svg viewBox="0 0 24 24">${m[2]}</svg>${m[1]}${m[0]==='live'?'<em id="rBadge"></em>':m[0]==='ped'?'<em id="pBadge"></em>':''}</button>`).join(''));
 $('m-cli').innerHTML=`<section class="panel"><div class="ph"><h4>Cartera de clientes</h4><div class="trow"><span class="csub" id="cliCnt"></span><label class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cliQ" type="search" placeholder="Buscar por nombre, calle o zona" aria-label="Buscar cliente"></label></div></div></section><div class="g12"><section class="panel"><div class="tblw" id="cliTbl"></div></section><section class="panel"><div class="ph"><h4>Ficha del cliente</h4></div><div id="cliDet"></div></section></div>`;
 $('cliQ').addEventListener('input',e=>{S.cq=e.target.value;render()});
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&e.button===0){e.preventDefault();act(b)}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled&&e.detail===0)act(b)});
 $('play').onclick=()=>{S.run=!S.run;render()};$('auto').onclick=()=>{S.auto=!S.auto;render()};$('reset').onclick=()=>{init();resetMaps();render()};
 document.querySelectorAll('#speed button').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.s;render()});
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;render()});
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.view=S.rview=b.dataset.v;render()});
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;S.view=S.mode==='pedido'?'pedido':S.rview;lastReal=performance.now();render();scrollTo({top:0})});
 document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>scen(b.dataset.sc));
 init();S.run=false;render();
 const ready=()=>{$('load').remove();init();S.run=true;resetMaps();render()};
 Promise.race([loadGeo(),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),12000))]).then(ready,e=>{console.warn('Rutas reales no disponibles, uso respaldo:',e&&e.message);ready()});
 let acc=0,mapAcc=0;
 function loop(now){const dt=Math.min(.5,(now-lastReal)/1000);lastReal=now;
- if(S.run&&S.phase!=='finished'){let m=dt*S.speed;while(m>0){const s=Math.min(m,.25);step(s);m-=s}
+ if(S.run&&S.mode==='reparto'&&S.phase!=='finished'){let m=dt*S.speed;while(m>0){const s=Math.min(m,.25);step(s);m-=s}
   acc+=dt;if(acc>.5){acc=0;evalPlan()}render()}
  else if(S.run){mapAcc+=dt;if(mapAcc>1){mapAcc=0;render()}}
  requestAnimationFrame(loop)}
